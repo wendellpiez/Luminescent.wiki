@@ -4,8 +4,8 @@ Maven is basically a build tool for Java -- a framework used by developers to ma
 
 But we can use it much more simply and directly as an execution framework. This has the following advantages:
 
-1. We don't have to download and install Java applications locally, just Maven. Maven takes care of all the jar files and whatnot.
-2. Helps us manage and test updates to maintain backwards compatibility
+1. We don't have to download and install Java applications locally, just Maven. Maven takes care of all the jar files and what not.
+2. Helps us manage and test updates to maintain compatibility and stability going forward.
 3. Gives us a single control point (the pom.xml) for all functions - removing dependencies on local (platform-dependent) scripts -- up to a point, supporting a virtual "shell" for projects.
 
 ## Running Luminescent under Maven
