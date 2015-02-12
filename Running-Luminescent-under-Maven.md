@@ -22,3 +22,9 @@ Use cases
 * User queries of document set? (BaseX GUI?)
 
 Notes on running BaseX under Maven should be shared with the BaseX wiki!
+
+Hints
+
+Clean up maven (clear local repository and allow to re update everything)
+
+    mvn dependency:purge-local-repository
