@@ -1,8 +1,8 @@
 # Running Luminescent under Maven
 
-Install Maven. Confirm that it is installed using mvn -version.
+Install Maven. Confirm that it is installed using mvn -version from the command line.
 
-The eventual plan is to run Luminescent as a set of services delivering (any or all of):
+Luminescent uses Maven in something of an unorthodox way, to deliver any or all of the following:
 
 BaseX-driven (RestXQ) web service
   (for performance, power and extensibility)
