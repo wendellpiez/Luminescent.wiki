@@ -1,17 +1,36 @@
 # Running Luminescent under Maven
 
+Maven is basically a build tool for Java -- a framework used by developers to manage and package complex code bases, from development through deployment.
+
+But we can use it much more simply and directly as an execution framework. This has the following advantages:
+
+1. We don't have to download and install Java applications locally, just Maven. Maven takes care of all the jar files and whatnot.
+2. Helps us manage and test updates to maintain backwards compatibility
+3. Gives us a single control point (the pom.xml) for all functions - removing dependencies on local (platform-dependent) scripts -- up to a point, supporting a virtual "shell" for projects.
+
+## Running Luminescent under Maven
+
 Install Maven. Confirm that it is installed using mvn -version from the command line.
 
-Luminescent uses Maven in something of an unorthodox way, to deliver any or all of the following:
+### BaseX
 
-BaseX-driven (RestXQ) web service
-  (for performance, power and extensibility)
-BaseX-driven scripting (compile document into db; validation scripts?)
-XProc-driven scripting
-Cocoon-driven web service
-  (for development/demonstration/prototyping)
+Run BaseX to provide three services:
 
-Can a single POM offer all these?
+* Run a web server supporting access to Luminescent processing configured via RestXQ
+* Run the BaseX GUI to provide for dynamic query development over LMNL documents in Luminescent, interactively
+* Run a script that will compile and update in the BaseX Luminescent db any LMNL documents you happen to be editing
+
+All of these run locally, so they do not require network access (once Maven has downloaded and installed all the components the first time).
+
+### Cocoon
+
+* Run a web server supporting access to Luminescent processing configured via Cocoon sitemap
+
+### XProc
+
+* Run a processing pipeline that syntax-checks LMNL syntax
+
+Can a single POM offer all these? or should they be split apart?
 
 Use cases
 * Present customized SVG views of LMNL documents
