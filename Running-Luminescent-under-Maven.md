@@ -53,8 +53,11 @@ Can a single POM offer all these? or should they be split apart?
 Use cases
 * Explore markup of more examples / enrich and extend current examples
 * Customized views SVG and other
+  * Tweak existing XSLTs
+  * Fork them instead
+  * Plug in new pipelines
 * Browse collections of these (eg Shakespeare, sonnets, novels)
-* "Contact sheets" showing many at once?
+  * "Contact sheets" showing many at once?
 * Compile/update a document in the db
 * Validate markup in editor
 * User queries of document set? (BaseX GUI?)
