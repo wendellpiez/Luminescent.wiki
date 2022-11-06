@@ -1,6 +1,8 @@
-# Invisible XML
+[Invisible XML](http://invisiblexml.org) proves to be a capable approach to providing for parsing a text-based format, in an XSLT environment, to produce a structure subject to further processing.
 
-A reduced LMNL "sawtooth" syntax, in iXML:
+# A LMNL Syntax Grammar
+
+Grammar for a reduced LMNL "sawtooth" syntax, in iXML:
 
 ```
        LMNL: (tag, text?)*, tag.
@@ -20,13 +22,15 @@ A reduced LMNL "sawtooth" syntax, in iXML:
 
 See https://johnlumley.github.io/jwiXML.xhtml for an iXML workspace.
 
+TBD - structured annotations, character references, PIs and comments ...
+
 ## Restrictions
 
 The text to be parsed must start with a tag (start, end or empty) or a parse error is returned.
 
 A number of issues must be intercepted at the next level (see below) - this grammar produces only the rough inputs for deriving a LMNL model from the input text, as marked up.
 
-## Limitations
+# Limitations
 
 Emits a format capable of casting into a range model, but it doesn't capture all of LMNL. In particular:
 
@@ -34,7 +38,7 @@ Emits a format capable of casting into a range model, but it doesn't capture all
 - only abbreviated annotation syntax is supported
 - name characters are limited to A-Za-z
 - item objects, processing instructions, comments, LMNL declaration and namespaces are not supported
-- ambiguities related to tag ordering are prevented by forbidding tag-only overlap
+- ambiguities related to tag ordering are prevented by forbidding tag-only overlap (when range A's end tag appears directly after, not before, B's start tag)
 
 To be supported (in the LMNL model):
 
@@ -44,21 +48,21 @@ To be supported (in the LMNL model):
 - anonymous ranges and annotations
 - 'self' overlap ("sibling rivalry")
 
-## (semi) LMNL tagging in operation
+# (semi) LMNL tagging in operation
 
-### LMNL syntax well-formedness
+## LMNL syntax well-formedness
 
 Follows the grammar, delivers a parse
 
-### LMNL well tagged - having 'tag integrity'
+## LMNL properly tagged - having 'tag integrity'
 
 - is well-formed
 - tagging all lines up, with no mismatches or missing tags
-- adjoining tagging is given in the order *end*, *empty*, *start*
+- adjoining tagging is given in the order *end*, *empty*, *start* (prevents tag-only overlap)
 
-Note that because well-formed, even LMNL syntax that is not well tagged can be rendered for display (to show errors)
+Note that assuming it is well-formed, even LMNL syntax that is not properly tagged can be rendered for display (to show errors).
 
-### *Valid* LMNL
+## *Valid* LMNL
 
 LMNL is valid when it conforms to a schema - rules such as
 
