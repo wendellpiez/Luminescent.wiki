@@ -20,6 +20,12 @@ A reduced LMNL "sawtooth" syntax, in iXML:
 
 See https://johnlumley.github.io/jwiXML.xhtml for an iXML workspace.
 
+## Restrictions
+
+The text to be parsed must start with a tag (start, end or empty) or a parse error is returned.
+
+A number of issues must be intercepted at the next level (see below) - this grammar produces only the rough inputs for deriving a LMNL model from the input text, as marked up.
+
 ## Limitations
 
 Emits a format capable of casting into a range model, but it doesn't capture all of LMNL. In particular:
