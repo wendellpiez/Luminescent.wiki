@@ -20,6 +20,24 @@ A reduced LMNL "sawtooth" syntax, in iXML:
 
 See https://johnlumley.github.io/jwiXML.xhtml for an iXML workspace.
 
+## Limitations
+
+Emits a format capable of casting into a range model, but it doesn't capture all of LMNL. In particular:
+
+- no support for structured annotations, only flat 'values' as annotations
+- only abbreviated annotation syntax is supported
+- name characters are limited to A-Za-z
+- item objects, processing instructions, comments, LMNL declaration and namespaces are not supported
+- ambiguities related to tag ordering are prevented by forbidding tag-only overlap
+
+To be supported (in the LMNL model):
+
+- overlapping ranges
+- arbitrary range (type) names including declarative names
+- empty ranges
+- anonymous ranges and annotations
+- 'self' overlap ("sibling rivalry")
+
 ## (semi) LMNL tagging in operation
 
 ### LMNL syntax well-formedness
