@@ -19,3 +19,27 @@ A reduced LMNL "sawtooth" syntax, in iXML:
 ```
 
 See https://johnlumley.github.io/jwiXML.xhtml for an iXML workspace.
+
+## (semi) LMNL tagging in operation
+
+### LMNL syntax well-formedness
+
+Follows the grammar, delivers a parse
+
+### LMNL well tagged - having 'tag integrity'
+
+- is well-formed
+- tagging all lines up, with no mismatches or missing tags
+- adjoining tagging is given in the order *end*, *empty*, *start*
+
+Note that because well-formed, even LMNL syntax that is not well tagged can be rendered for display (to show errors)
+
+### *Valid* LMNL
+
+LMNL is valid when it conforms to a schema - rules such as
+
+- which tags (range names or range type names) are permitted
+- which annotations are recognized for which tags;
+- cardinality constraints for ranges and their annotations
+- nesting/overlap constraints - what is and is not permitted to overlap
+- datatype restrictions (lexical and semantic) over annotations
