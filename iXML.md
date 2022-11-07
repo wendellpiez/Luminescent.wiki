@@ -28,9 +28,9 @@ TBD - structured annotations, character references, PIs and comments ...
 
 ## Restrictions
 
-The text to be parsed must start with a tag (start, end or empty) or a parse error is returned.
+The text to be parsed must start and end with tags (start, end or empty) or a parse error is returned.
 
-A number of issues must be intercepted at the next level (see below) - this grammar produces only the rough inputs for deriving a LMNL model from the input text, as marked up.
+A number of issues must be intercepted at the next level by examining the result tree (see below) - this grammar produces only the rough inputs for deriving a LMNL model from the input text, as marked up.
 
 # Limitations
 
@@ -56,11 +56,13 @@ To be supported (in the LMNL model):
 
 Follows the grammar, delivers a parse
 
-## LMNL properly tagged - having 'tag integrity'
+## LMNL properly or coherently tagged - having 'tag integrity' or 'coherence'
 
 - is well-formed
 - tagging all lines up, with no mismatches or missing tags
-- adjoining tagging is given in the order *end*, *empty*, *start* (prevents tag-only overlap)
+  - with no end tags before the first text content or start tags after the end
+- adjoining tagging is given in the order *end*, *empty*, *start*
+  - this prevents tag-only overlap from intruding on a simple processing model (where ranges may be ordered but not tags)
 
 Note that assuming it is well-formed, even LMNL syntax that is not properly tagged can be rendered for display (to show errors).
 
