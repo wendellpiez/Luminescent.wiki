@@ -5,7 +5,8 @@
 Grammar for a reduced LMNL "sawtooth" syntax, in iXML:
 
 ```
-       LMNL: (tag, text?)*, tag.
+       LMNL: tag++text, text?;
+             text++tag, tag?.
        -tag: (start | end | empty).
       start: -"[", name?, id?, ws?, annotation*, ws?, -"}". 
         end: -"{", name?, id?, ws?, annotation*, -"]". 
@@ -21,6 +22,8 @@ Grammar for a reduced LMNL "sawtooth" syntax, in iXML:
 ```
 
 See https://johnlumley.github.io/jwiXML.xhtml for an iXML workspace.
+
+to do: stress test for top level ambiguities, etc.
 
 TBD - structured annotations, character references, PIs and comments ...
 
