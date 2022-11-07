@@ -5,20 +5,19 @@
 Grammar for a reduced LMNL "sawtooth" syntax, in iXML:
 
 ```
-       LMNL: tag++text, text?;
-             text++tag, tag?.
+       LMNL: (tag, text?)*, tag.
        text: char+. 
-      -char: ("\["; "\{"; ~["[";"{"]). { escapes for open delimiters }
+      -char: ~["[";"{"].                { tbd: provide a way to escape or represent open delimiters }
        -tag: (start | end | empty).
       start: -"[", name?, id?, ws?, annotation*, ws?, -"}". 
         end: -"{", name?, id?, ws?, annotation*, ws?, -"]". 
       empty: -"[", name?, id?, ws?, annotation*, ws?, -"]". 
-      @name: -namechar+.
-  -namechar: ["a"-"z"; "A"-"Z"; "."; "_"; "-"; ":"].
+      @name: namechar+.
+  -namechar: [L]; ["."; "_"; "-"; ":"]. { Letters or certain punctuation }
         @id: -"#", (["0"-"9"]; namechar)+. 
  annotation: -"[", name?, -"}", -text?, ae. 
         -ae: -"{]". 
-        -ws: (" "|#9|#d|#a)+.          { SPACE TAB CR LF }
+        -ws: (" "|#9|#d|#a)+.           { SPACE TAB CR LF }
 ```
 
 See https://johnlumley.github.io/jwiXML.xhtml for an iXML workspace.
