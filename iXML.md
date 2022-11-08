@@ -7,14 +7,15 @@ Grammar for a reduced LMNL "sawtooth" syntax, in iXML:
 ```
        LMNL: (tag, text?)*, tag.
        text: char+. 
-      -char: ~["[";"{"].                { tbd: provide a way to escape or represent open delimiters }
+      -char: ~["[";"{";"\"]; "\["; "\{"; "\\". { \ as escape character is also escaped so we can represent '\[' }
        -tag: (start | end | empty).
-      start: -"[", name?, id?, ws?, annotation*, ws?, -"}". 
-        end: -"{", name?, id?, ws?, annotation*, ws?, -"]". 
-      empty: -"[", name?, id?, ws?, annotation*, ws?, -"]". 
-      @name: namechar+.
-  -namechar: [L]; ["."; "_"; "-"; ":"]. { Letters or certain punctuation }
-        @id: -"#", (["0"-"9"]; namechar)+. 
+      start: -"[", gi?, ws?, annotation*, ws?, -"}". 
+        end: -"{", gi?, ws?, annotation*, ws?, -"]". 
+      empty: -"[", gi?, ws?, annotation*, ws?, -"]".
+        @gi: name, ("#", cc+)?.
+      @name: ic, cc*.
+         ic: [L].
+         cc: ic; ["0"-"9"]; "."; "_"; "-"; ":".
  annotation: -"[", name?, -"}", -text?, ae. 
         -ae: -"{]". 
         -ws: (" "|#9|#d|#a)+.           { SPACE TAB CR LF }
