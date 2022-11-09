@@ -67,6 +67,8 @@ Follows the grammar, delivers a parse
 
 Note that assuming it is well-formed, even LMNL syntax that is not properly tagged can be rendered for display (to show errors).
 
+A LMNL syntax transpiler could similarly produce a LMNL wf AST marked up with notices of errors as well as information produced by scanning - suitable also as input (when error free) to the full LMNL range model.
+
 ## *Valid* LMNL
 
 LMNL is valid when it conforms to a schema - rules such as
